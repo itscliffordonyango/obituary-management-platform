@@ -1,0 +1,27 @@
+<article class="obituary-card">
+  <div class="date-label">Memorial Submission</div>
+  <h2 class="person-name serif">
+    <a href="/obituary/<%= obituary.slug %>"><%= obituary.name %></a>
+  </h2>
+  <div class="person-meta">
+    <%= obituary.date_of_birth %> &mdash; <%= obituary.date_of_death %> &nbsp;|&nbsp; By <%= obituary.author %>
+  </div>
+
+  <% if (obituary.image_url) { %>
+    <a href="/obituary/<%= obituary.slug %>">
+      <img src="<%= obituary.image_url %>" alt="<%= obituary.name %>" class="card-media-portrait" />
+    </a>
+  <% } %>
+
+  <p class="excerpt">
+    <% if (obituary.content && obituary.content.length > 140) { %>
+      <%= obituary.content.substring(0, 140) %>...
+    <% } else { %>
+      <%= obituary.content %>
+    <% } %>
+  </p>
+
+  <div class="card-footer">
+    <a href="/obituary/<%= obituary.slug %>" class="read-more">View Full Tribute &rarr;</a>
+  </div>
+</article>

@@ -1,0 +1,16 @@
+<div class="empty-state" style="padding: 4rem 2rem; max-width: 650px; margin: 3rem auto;">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 80px; height: 80px; stroke: var(--danger);">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+  <h1 style="font-size: 2.5rem; color: var(--primary); margin-top: 1rem; margin-bottom: 0.5rem;">500 &mdash; Internal Server Error</h1>
+  <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">
+    We experienced an unexpected server error while processing your request. Please try again shortly or return to the homepage.
+  </p>
+  <% if (typeof error !== 'undefined' && error) { %>
+    <pre style="text-align: left; background: #f1f5f9; padding: 1rem; border-radius: 6px; font-size: 0.85rem; overflow-x: auto; margin-bottom: 2rem; color: #334155;"><%= error.stack %></pre>
+  <% } %>
+  <div style="display: flex; gap: 1rem; justify-content: center;">
+    <a href="/" class="btn btn-primary">Return to Homepage</a>
+    <a href="/obituaries" class="btn btn-outline">Browse Obituaries</a>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Obituary Management Platform' %></title>
+
+  <!-- Dynamic SEO Meta Tags -->
+  <meta name="description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'A respectful platform to submit, store, search, and view obituaries and memorials.' %>">
+  <meta name="keywords" content="<%= typeof keywords !== 'undefined' ? keywords : 'obituary, memorial, death notice, tribute, in memory' %>">
+  <meta name="author" content="Obituary Management Platform">
+  <meta name="robots" content="index, follow">
+
+  <!-- Canonical URL -->
+  <% if (typeof canonicalUrl !== 'undefined' && canonicalUrl) { %>
+    <link rel="canonical" href="<%= canonicalUrl %>">
+  <% } %>
+
+  <!-- Open Graph / Facebook Protocol -->
+  <meta property="og:site_name" content="Obituary Management Platform">
+  <meta property="og:type" content="<%= (typeof obituary !== 'undefined') ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle : 'Obituary Management Platform' %>">
+  <meta property="og:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'In loving memory and remembrance platform.' %>">
+  <meta property="og:url" content="<%= typeof canonicalUrl !== 'undefined' ? canonicalUrl : (typeof baseUrl !== 'undefined' ? baseUrl : 'http://localhost:3000') %>">
+  <meta property="og:image" content="<%= typeof imageUrl !== 'undefined' ? imageUrl : ((typeof baseUrl !== 'undefined' ? baseUrl : 'http://localhost:3000') + '/images/default-obituary-image.svg') %>">
+
+  <!-- Twitter / X Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= typeof pageTitle !== 'undefined' ? pageTitle : 'Obituary Management Platform' %>">
+  <meta name="twitter:description" content="<%= typeof metaDescription !== 'undefined' ? metaDescription : 'In loving memory and remembrance platform.' %>">
+  <meta name="twitter:image" content="<%= typeof imageUrl !== 'undefined' ? imageUrl : ((typeof baseUrl !== 'undefined' ? baseUrl : 'http://localhost:3000') + '/images/default-obituary-image.svg') %>">
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
+    <script type="application/ld+json">
+      <%- jsonLd %>
+    </script>
+  <% } %>
+
+  <!-- Google Fonts for Eternal Memory - Dignified Legacy Theme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+
+  <main class="main-content container">
+    <%- body %>
+  </main>
+
+  <%- include('../partials/footer') %>
+
+  <!-- Client-side Scripts -->
+  <script src="/js/validation.js"></script>
+</body>
+</html>

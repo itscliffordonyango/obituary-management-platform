@@ -1,0 +1,92 @@
+<div class="section-header">
+  <div>
+    <span class="meta-label">Mausoleum Archive / Memorials</span>
+    <h1 class="serif">Published Memorials</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;" class="serif">
+      Showing <%= obituaries.length %> of <%= totalCount %> record<%= totalCount === 1 ? '' : 's' %>
+      <% if (searchQuery) { %>
+        matching "<strong><%= searchQuery %></strong>"
+      <% } %>
+    </p>
+  </div>
+  <a href="/submit-obituary" class="btn btn-primary">+ Submit Notice</a>
+</div>
+
+<!-- Search Form -->
+<div class="search-container">
+  <form action="/obituaries" method="GET" class="search-form">
+    <input
+      type="text"
+      name="search"
+      class="search-input"
+      placeholder="Search the archives by name, author, or keywords..."
+      value="<%= searchQuery %>"
+      aria-label="Search obituaries"
+    />
+    <button type="submit" class="btn btn-primary">Search</button>
+    <% if (searchQuery) { %>
+      <a href="/obituaries" class="btn btn-outline">Clear Search</a>
+    <% } %>
+  </form>
+</div>
+
+<!-- Obituary Grid -->
+<% if (obituaries && obituaries.length > 0) { %>
+  <div class="obituary-grid">
+    <% obituaries.forEach(function(obituary) { %>
+      <%- include('partials/obituary-card', { obituary: obituary }) %>
+    <% }); %>
+  </div>
+
+  <!-- Pagination -->
+  <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <div class="page-info">
+        Page <%= currentPage %> of <%= totalPages %>
+      </div>
+
+      <% const prevPage = currentPage - 1; %>
+      <% const nextPage = currentPage + 1; %>
+      <% const searchParam = searchQuery ? '&search=' + encodeURIComponent(searchQuery) : ''; %>
+
+      <div class="pagination-controls">
+        <!-- Previous Link -->
+        <a
+          href="/obituaries?page=<%= prevPage %><%= searchParam %>"
+          class="pagination-link <%= currentPage === 1 ? 'disabled' : '' %>"
+        >&laquo; Previous</a>
+
+        <!-- Page Numbers -->
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <a
+            href="/obituaries?page=<%= i %><%= searchParam %>"
+            class="pagination-link <%= currentPage === i ? 'active' : '' %>"
+          ><%= i %></a>
+        <% } %>
+
+        <!-- Next Link -->
+        <a
+          href="/obituaries?page=<%= nextPage %><%= searchParam %>"
+          class="pagination-link <%= currentPage === totalPages ? 'disabled' : '' %>"
+        >Next &raquo;</a>
+      </div>
+    </div>
+  <% } %>
+
+<% } else { %>
+  <div class="empty-state">
+    <h3 class="serif">No Memorials Found</h3>
+    <p style="color: var(--text-muted); max-width: 450px; margin: 0.5rem auto 1.5rem auto;">
+      <% if (searchQuery) { %>
+        No archive entries matched your query "<strong><%= searchQuery %></strong>". Try adjusting your search term.
+      <% } else { %>
+        There are currently no memorials published in the archive.
+      <% } %>
+    </p>
+    <% if (searchQuery) { %>
+      <a href="/obituaries" class="btn btn-outline">Clear Search Filter</a>
+    <% } else { %>
+      <a href="/submit-obituary" class="btn btn-primary">Submit First Memorial</a>
+    <% } %>
+  </div>
+<% } %>

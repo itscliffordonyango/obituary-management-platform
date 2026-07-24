@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#f97316" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+
+  <!-- Elegant Decorative Border Frame -->
+  <rect x="30" y="30" width="740" height="440" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.4" rx="8"/>
+  <rect x="42" y="42" width="716" height="416" fill="none" stroke="#fef08a" stroke-width="1" opacity="0.2" rx="6"/>
+
+  <!-- Subtle Emblem Candle / Olive Branch Icon -->
+  <g transform="translate(400, 200)">
+    <!-- Candle Glow -->
+    <circle cx="0" cy="-40" r="70" fill="url(#flameGlow)"/>
+
+    <!-- Flame -->
+    <path d="M 0 -75 C -12 -50, -18 -35, 0 -20 C 18 -35, 12 -50, 0 -75 Z" fill="url(#goldGrad)"/>
+
+    <!-- Wick -->
+    <line x1="0" y1="-20" x2="0" y2="-10" stroke="#f1f5f9" stroke-width="2"/>
+
+    <!-- Candle Body -->
+    <rect x="-18" y="-10" width="36" height="120" rx="4" fill="#f8fafc" opacity="0.95"/>
+    <rect x="-18" y="-10" width="36" height="120" rx="4" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Candle Holder Base -->
+    <path d="M -35 110 L 35 110 Q 40 125 25 125 L -25 125 Q -40 125 -35 110 Z" fill="#94a3b8"/>
+  </g>
+
+  <!-- Header Text -->
+  <text x="400" y="380" font-family="'Georgia', serif" font-size="28" font-weight="bold" fill="#f8fafc" text-anchor="middle" letter-spacing="2">
+    IN LOVING MEMORY
+  </text>
+  <text x="400" y="415" font-family="'Georgia', serif" font-size="16" fill="#cbd5e1" text-anchor="middle" font-style="italic">
+    Obituary Management &amp; Remembrance Platform
+  </text>
+</svg>

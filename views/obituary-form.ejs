@@ -1,0 +1,164 @@
+<div class="hero-grid" style="margin-bottom: 2rem; align-items: start;">
+  <section class="hero-content">
+    <span class="meta-label">Mausoleum Archive / Submission</span>
+    <h1 class="serif" style="font-size: 4.5rem; font-weight: 300; line-height: 0.95; margin-bottom: 2rem;">A Dignified<br>Legacy.</h1>
+    <p class="hero-desc" style="max-width: 420px; font-size: 1.15rem;">
+      Create a permanent, elegant record for those who have departed. Each submission is carefully curated within our digital archive to ensure a story told remains a story remembered.
+    </p>
+  </section>
+
+  <section class="form-card">
+    <%- include('partials/flash-messages') %>
+
+    <form id="obituaryForm" action="/submit-obituary" method="POST" enctype="multipart/form-data" novalidate>
+      <!-- Deceased Full Name -->
+      <div class="form-group">
+        <label for="name" class="form-label">
+          Name of Deceased <span class="required-star">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          class="form-control <%= (typeof errors !== 'undefined' && errors.find(e => e.path === 'name')) ? 'is-invalid' : '' %>"
+          placeholder="Full name"
+          value="<%= (typeof formData !== 'undefined' && formData.name) ? formData.name : '' %>"
+          required
+          maxlength="100"
+        />
+        <span class="invalid-feedback" id="name-error">
+          <% if (typeof errors !== 'undefined') { %>
+            <%= (errors.find(e => e.path === 'name') || {}).msg || '' %>
+          <% } %>
+        </span>
+      </div>
+
+      <!-- Dates Grid -->
+      <div class="form-group">
+        <label class="form-label">Lifespan <span class="required-star">*</span></label>
+        <div class="form-grid-2">
+          <!-- Date of Birth -->
+          <div>
+            <label for="date_of_birth" style="font-family: var(--font-mono); font-size: 0.5rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Born</label>
+            <input
+              type="date"
+              id="date_of_birth"
+              name="date_of_birth"
+              class="form-control <%= (typeof errors !== 'undefined' && errors.find(e => e.path === 'date_of_birth')) ? 'is-invalid' : '' %>"
+              value="<%= (typeof formData !== 'undefined' && formData.date_of_birth) ? formData.date_of_birth : '' %>"
+              required
+            />
+            <span class="invalid-feedback" id="date_of_birth-error">
+              <% if (typeof errors !== 'undefined') { %>
+                <%= (errors.find(e => e.path === 'date_of_birth') || {}).msg || '' %>
+              <% } %>
+            </span>
+          </div>
+
+          <!-- Date of Death -->
+          <div>
+            <label for="date_of_death" style="font-family: var(--font-mono); font-size: 0.5rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Passed</label>
+            <input
+              type="date"
+              id="date_of_death"
+              name="date_of_death"
+              class="form-control <%= (typeof errors !== 'undefined' && errors.find(e => e.path === 'date_of_death')) ? 'is-invalid' : '' %>"
+              value="<%= (typeof formData !== 'undefined' && formData.date_of_death) ? formData.date_of_death : '' %>"
+              required
+            />
+            <span class="invalid-feedback" id="date_of_death-error">
+              <% if (typeof errors !== 'undefined') { %>
+                <%= (errors.find(e => e.path === 'date_of_death') || {}).msg || '' %>
+              <% } %>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Media / Portrait Image Upload -->
+      <div class="form-group">
+        <label for="image" class="form-label">
+          Portrait
+        </label>
+        <div class="media-upload-zone" id="mediaUploadZone">
+          <input
+            type="file"
+            id="image"
+            name="image"
+            class="media-upload-input"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml"
+          />
+          <div class="media-upload-content" id="mediaUploadContent">
+            <span class="media-upload-text">Upload Photography</span>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">
+              JPG, PNG, WEBP, GIF, SVG up to 5MB
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Preview Container -->
+        <div class="media-preview-container" id="mediaPreviewContainer">
+          <img src="" alt="Portrait preview" class="media-preview-img" id="mediaPreviewImg" />
+          <div class="media-preview-info">
+            <div class="media-preview-filename" id="mediaPreviewFilename">filename.jpg</div>
+            <button type="button" class="media-preview-remove" id="mediaPreviewRemoveBtn">Remove Photograph</button>
+          </div>
+        </div>
+
+        <span class="invalid-feedback" id="image-error">
+          <% if (typeof errors !== 'undefined') { %>
+            <%= (errors.find(e => e.path === 'image') || {}).msg || '' %>
+          <% } %>
+        </span>
+      </div>
+
+      <!-- Author / Submitter Name -->
+      <div class="form-group">
+        <label for="author" class="form-label">
+          Submitted By <span class="required-star">*</span>
+        </label>
+        <input
+          type="text"
+          id="author"
+          name="author"
+          class="form-control <%= (typeof errors !== 'undefined' && errors.find(e => e.path === 'author')) ? 'is-invalid' : '' %>"
+          placeholder="Your name or family name"
+          value="<%= (typeof formData !== 'undefined' && formData.author) ? formData.author : '' %>"
+          required
+          maxlength="100"
+        />
+        <span class="invalid-feedback" id="author-error">
+          <% if (typeof errors !== 'undefined') { %>
+            <%= (errors.find(e => e.path === 'author') || {}).msg || '' %>
+          <% } %>
+        </span>
+      </div>
+
+      <!-- Obituary Content -->
+      <div class="form-group">
+        <label for="content" class="form-label">
+          The Tribute <span class="required-star">*</span>
+        </label>
+        <textarea
+          id="content"
+          name="content"
+          rows="6"
+          class="form-control <%= (typeof errors !== 'undefined' && errors.find(e => e.path === 'content')) ? 'is-invalid' : '' %>"
+          placeholder="Commemorative biography..."
+          required
+        ><%= (typeof formData !== 'undefined' && formData.content) ? formData.content : '' %></textarea>
+        <span class="invalid-feedback" id="content-error">
+          <% if (typeof errors !== 'undefined') { %>
+            <%= (errors.find(e => e.path === 'content') || {}).msg || '' %>
+          <% } %>
+        </span>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="reset" class="btn btn-outline" id="formResetBtn">Reset</button>
+        <button type="submit" class="btn btn-primary">Confirm Archive Entry</button>
+      </div>
+    </form>
+  </section>
+</div>

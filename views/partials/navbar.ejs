@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="container">
+    <a href="/" class="brand-logo">
+      <span>Eternal Memory</span>
+    </a>
+
+    <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation">
+      &#9776;
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li>
+        <a href="/" class="<%= (typeof path !== 'undefined' && path === '/') ? 'active' : '' %>">Archive</a>
+      </li>
+      <li>
+        <a href="/obituaries" class="<%= (typeof path !== 'undefined' && path === '/obituaries') ? 'active' : '' %>">Memorials</a>
+      </li>
+      <li>
+        <a href="/submit-obituary" class="btn-nav-primary <%= (typeof path !== 'undefined' && path === '/submit-obituary') ? 'active' : '' %>">+ Submit Obituary</a>
+      </li>
+    </ul>
+  </div>
+</nav>
